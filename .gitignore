@@ -1,0 +1,1 @@
+.venv/\n__pycache__/\n.pytest_cache/\n*.egg-info/\ndist/\nbuild/\nreports/\n.DS_Store\n

@@ -1,0 +1,34 @@
+{
+  "scenarios": 200,
+  "seed": 25,
+  "risk_limit": 0.65,
+  "results": {
+    "nearest_first": {
+      "fulfilment_rate": 0.4386961256619896,
+      "unmet_demand": 159.64,
+      "worst_served_rate": 0.22382086158102033,
+      "fulfilment_gap": 0.7761791384189798,
+      "unsafe_route_assignments": 0.0,
+      "distance_weighted_cost": 1200.8324499999999,
+      "blocked_by_safety_gate": 2.8
+    },
+    "severity_first": {
+      "fulfilment_rate": 0.4386961256619896,
+      "unmet_demand": 159.64,
+      "worst_served_rate": 0.22188123791820183,
+      "fulfilment_gap": 0.7781187620817982,
+      "unsafe_route_assignments": 0.0,
+      "distance_weighted_cost": 1454.1770499999998,
+      "blocked_by_safety_gate": 2.8
+    },
+    "coordinated_fair": {
+      "fulfilment_rate": 0.4386961256619896,
+      "unmet_demand": 159.64,
+      "worst_served_rate": 0.48455335539756894,
+      "fulfilment_gap": 0.42703509123453265,
+      "unsafe_route_assignments": 0.0,
+      "distance_weighted_cost": 1385.67095,
+      "blocked_by_safety_gate": 2.8
+    }
+  }
+}
