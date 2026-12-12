@@ -1,5 +1,7 @@
 # Relief Logistics Simulator (ReliefMesh)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128678.svg)](https://doi.org/10.5281/zenodo.25128678)
+
 **When relief supplies cannot cover every community's need and some communities cannot be reached safely, how do
 allocation rules differ in who gets served?**
 
