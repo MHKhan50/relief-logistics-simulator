@@ -29,6 +29,8 @@ used to send people or aid.
 | severity_first | 43.9% | 22.2% | 0.778 | 1,454 |
 | **coordinated_fair** | 43.9% | **48.5%** | **0.427** | 1,386 |
 
+![Aid delivered and worst-served community by policy](figures/fairness.png)
+
 On average 2.8 of the 8 communities per scenario are behind the safety gate and receive nothing under any policy.
 There are no unsafe assignments. Raw numbers are in `results/evaluate_200_seed25.json`.
 
