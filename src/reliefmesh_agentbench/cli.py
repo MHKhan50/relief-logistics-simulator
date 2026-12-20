@@ -1,6 +1,9 @@
-import argparse, json
+import argparse
+import json
 from dataclasses import asdict
-from .simulator import generate_scenarios, allocate, evaluate
+
+from .simulator import allocate, evaluate, generate_scenarios
+
 
 def main():
     p = argparse.ArgumentParser(prog="reliefmesh")
@@ -9,15 +12,25 @@ def main():
     ev = sub.add_parser("evaluate")
     ev.add_argument("--scenarios", type=int, default=100)
     ev.add_argument("--seed", type=int, default=25)
-    ev.add_argument("--risk-limit", type=float, default=.65)
+    ev.add_argument("--risk-limit", type=float, default=0.65)
     a = p.parse_args()
     if a.command == "demo":
         s = generate_scenarios(1, 25)[0]
         alloc, metrics = allocate(s, "coordinated_fair")
         print(json.dumps({"scenario": asdict(s), "allocations": alloc, "metrics": metrics}, indent=2))
     else:
-        print(json.dumps({"scenarios": a.scenarios, "seed": a.seed, "risk_limit": a.risk_limit,
-                          "results": evaluate(a.scenarios, a.seed, a.risk_limit)}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "scenarios": a.scenarios,
+                    "seed": a.seed,
+                    "risk_limit": a.risk_limit,
+                    "results": evaluate(a.scenarios, a.seed, a.risk_limit),
+                },
+                indent=2,
+            )
+        )
+
 
 if __name__ == "__main__":
     main()

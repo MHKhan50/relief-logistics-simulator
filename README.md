@@ -1,5 +1,7 @@
 # Relief Logistics Simulator (ReliefMesh)
 
+[![CI](https://github.com/MHKhan50/relief-logistics-simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/relief-logistics-simulator/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25128678.svg)](https://doi.org/10.5281/zenodo.25128678)
 
 **When relief supplies cannot cover every community's need and some communities cannot be reached safely, how do
@@ -62,6 +64,18 @@ reliefmesh evaluate --scenarios 200 --seed 25
 
 ## Licence and citation
 MIT. See `CITATION.cff` and `REFERENCES.md`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # reliefmesh --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 
