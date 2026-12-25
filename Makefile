@@ -1,8 +1,7 @@
 .PHONY: install test lint format run docker
 
 install:
-	python -m pip install "pytest>=7.4"
-	python -m pip install -e .
+	python -m pip install -e ".[dev]"
 
 test:
 	python -m pytest -q

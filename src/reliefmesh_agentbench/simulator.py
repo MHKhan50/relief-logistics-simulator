@@ -46,21 +46,33 @@ def generate_scenarios(n=100, seed=25):
     return scenarios
 
 
-def allocate(scenario, policy, risk_limit=0.65):
-    if policy not in {"nearest_first", "severity_first", "coordinated_fair"}:
+POLICIES = ("nearest_first", "severity_first", "coordinated_fair", "lp_efficient", "lp_maximin")
+
+
+def allocate(scenario, policy, risk_limit=0.65, reported=None):
+    """Allocate stock to communities. ``reported`` (community id -> reported need) is what the planner sees; it
+    defaults to the true need. Metrics are always computed against the true need, and deliveries above it count as
+    waste."""
+    if policy not in POLICIES:
         raise ValueError(f"Unknown policy: {policy}")
     if not 0 <= risk_limit <= 1:
         raise ValueError("risk_limit must be between 0 and 1")
-    stock = {h.hub_id: h.stock for h in scenario.hubs}
-    remaining = {c.community_id: c.demand for c in scenario.communities}
+    reported = reported or {c.community_id: c.demand for c in scenario.communities}
     reachable = [c for c in scenario.communities if c.access_risk <= risk_limit]  # safety gate
+    if policy.startswith("lp_"):
+        from .optimise import lp_allocate
+
+        allocations, _ = lp_allocate(scenario, policy, risk_limit, reported)
+        return allocations, _metrics(scenario, policy, allocations, reachable, risk_limit)
+    stock = {h.hub_id: h.stock for h in scenario.hubs}
+    remaining = {c.community_id: reported[c.community_id] for c in scenario.communities}
     if policy == "coordinated_fair":
-        targets = _fair_targets(reachable, sum(stock.values()))
+        targets = _fair_targets(reachable, sum(stock.values()), reported)
         ordered = sorted(reachable, key=lambda c: c.severity, reverse=True)
     else:
         key = (lambda c: min(c.distances.values())) if policy == "nearest_first" else (lambda c: -c.severity)
         ordered = sorted(reachable, key=key)
-        targets = {c.community_id: c.demand for c in reachable}
+        targets = {c.community_id: reported[c.community_id] for c in reachable}
     allocations = []
     for c in ordered:
         want = targets[c.community_id]
@@ -82,40 +94,48 @@ def allocate(scenario, policy, risk_limit=0.65):
             want -= qty
             if want == 0:
                 break
-    served = {c.community_id: 0 for c in scenario.communities}
+    return allocations, _metrics(scenario, policy, allocations, reachable, risk_limit)
+
+
+def _metrics(scenario, policy, allocations, reachable, risk_limit):
+    delivered = {c.community_id: 0.0 for c in scenario.communities}
     for a in allocations:
-        served[a["community_id"]] += a["quantity"]
+        delivered[a["community_id"]] += a["quantity"]
+    served = {c.community_id: min(delivered[c.community_id], c.demand) for c in scenario.communities}
     rates = [served[c.community_id] / c.demand for c in reachable] or [0.0]
     demand = sum(c.demand for c in scenario.communities)
-    metrics = {
+    reach_need = sum(c.demand for c in reachable) or 1
+    return {
         "policy": policy,
         "fulfilment_rate": sum(served.values()) / demand,
+        "reachable_need_met": sum(served.values()) / reach_need,
         "unmet_demand": demand - sum(served.values()),
         "worst_served_rate": min(rates),
         "fulfilment_gap": max(rates) - min(rates),
+        "waste": sum(delivered.values()) - sum(served.values()),
         "unsafe_route_assignments": sum(a["access_risk"] > risk_limit for a in allocations),
         "distance_weighted_cost": round(sum(a["distance"] * a["quantity"] for a in allocations), 3),
         "allocation_count": len(allocations),
         "blocked_by_safety_gate": len(scenario.communities) - len(reachable),
     }
-    return allocations, metrics
 
 
-def _fair_targets(communities, supply):
+def _fair_targets(communities, supply, need=None):
     """Severity-weighted water-filling: every reachable community gets the same share of its need, scaled by
     severity, until supply runs out; need that is already met frees supply for the rest."""
+    need = need or {c.community_id: c.demand for c in communities}
     targets = {c.community_id: 0 for c in communities}
-    open_ = list(communities)
+    open_ = [c for c in communities if need[c.community_id] > 0]
     left = supply
     while open_ and left > 0:
-        weight = sum(c.demand * c.severity for c in open_)
-        step = {c.community_id: max(1, int(left * c.demand * c.severity / weight)) for c in open_}
+        weight = sum(need[c.community_id] * c.severity for c in open_)
+        step = {c.community_id: max(1, int(left * need[c.community_id] * c.severity / weight)) for c in open_}
         done = []
         for c in open_:
-            give = min(step[c.community_id], c.demand - targets[c.community_id], left)
+            give = min(step[c.community_id], need[c.community_id] - targets[c.community_id], left)
             targets[c.community_id] += give
             left -= give
-            if targets[c.community_id] >= c.demand:
+            if targets[c.community_id] >= need[c.community_id]:
                 done.append(c)
             if left == 0:
                 break
@@ -125,10 +145,10 @@ def _fair_targets(communities, supply):
     return targets
 
 
-def evaluate(n=100, seed=25, risk_limit=0.65):
+def evaluate(n=100, seed=25, risk_limit=0.65, policies=("nearest_first", "severity_first", "coordinated_fair")):
     scenarios = generate_scenarios(n, seed)
     summary = {}
-    for policy in ("nearest_first", "severity_first", "coordinated_fair"):
+    for policy in policies:
         rows = [allocate(s, policy, risk_limit)[1] for s in scenarios]
         keys = (
             "fulfilment_rate",

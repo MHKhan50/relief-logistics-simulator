@@ -1,0 +1,201 @@
+{
+ "scenarios": 200,
+ "seed": 25,
+ "risk_limit": 0.65,
+ "mean": {
+  "0.0": {
+   "nearest_first": {
+    "fulfilment_rate": 0.4386961256619896,
+    "reachable_need_met": 0.714388570599052,
+    "worst_served_rate": 0.22382086158102033,
+    "fulfilment_gap": 0.7761791384189798,
+    "waste": 0.0,
+    "distance_weighted_cost": 1200.8324499999999,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "severity_first": {
+    "fulfilment_rate": 0.4386961256619896,
+    "reachable_need_met": 0.714388570599052,
+    "worst_served_rate": 0.22188123791820183,
+    "fulfilment_gap": 0.7781187620817982,
+    "waste": 0.0,
+    "distance_weighted_cost": 1454.1770499999998,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "coordinated_fair": {
+    "fulfilment_rate": 0.4386961256619896,
+    "reachable_need_met": 0.714388570599052,
+    "worst_served_rate": 0.48455335539756894,
+    "fulfilment_gap": 0.42703509123453265,
+    "waste": 0.0,
+    "distance_weighted_cost": 1385.67095,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "lp_efficient": {
+    "fulfilment_rate": 0.4386961220182205,
+    "reachable_need_met": 0.714388564417719,
+    "worst_served_rate": 0.25874460039681,
+    "fulfilment_gap": 0.7401193275845763,
+    "waste": 0.0,
+    "distance_weighted_cost": 966.42475,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "lp_maximin": {
+    "fulfilment_rate": 0.4386961220518759,
+    "reachable_need_met": 0.714388564478816,
+    "worst_served_rate": 0.7143877011166481,
+    "fulfilment_gap": 5.789475297461044e-06,
+    "waste": 0.0,
+    "distance_weighted_cost": 1220.6565600000001,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   }
+  },
+  "0.25": {
+   "nearest_first": {
+    "fulfilment_rate": 0.40092473729144507,
+    "reachable_need_met": 0.6529723155889063,
+    "worst_served_rate": 0.18592176993360077,
+    "fulfilment_gap": 0.809419032339665,
+    "waste": 10.71,
+    "distance_weighted_cost": 1214.66945,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "severity_first": {
+    "fulfilment_rate": 0.39909840522517553,
+    "reachable_need_met": 0.6509246415658666,
+    "worst_served_rate": 0.18962488613303408,
+    "fulfilment_gap": 0.806280609356058,
+    "waste": 11.27,
+    "distance_weighted_cost": 1465.4546,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "coordinated_fair": {
+    "fulfilment_rate": 0.423635959530751,
+    "reachable_need_met": 0.6860802852216061,
+    "worst_served_rate": 0.4265261622107235,
+    "fulfilment_gap": 0.515125845198408,
+    "waste": 4.295,
+    "distance_weighted_cost": 1403.19995,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "lp_efficient": {
+    "fulfilment_rate": 0.4087870140149444,
+    "reachable_need_met": 0.6651148926935947,
+    "worst_served_rate": 0.23487994329879047,
+    "fulfilment_gap": 0.7559972904466359,
+    "waste": 8.464999835,
+    "distance_weighted_cost": 977.7135000000001,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "lp_maximin": {
+    "fulfilment_rate": 0.42996581582375076,
+    "reachable_need_met": 0.6961089429783742,
+    "worst_served_rate": 0.5304818917113763,
+    "fulfilment_gap": 0.3366031928307938,
+    "waste": 2.5195049773598672,
+    "distance_weighted_cost": 1234.13905,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   }
+  },
+  "0.5": {
+   "nearest_first": {
+    "fulfilment_rate": 0.34786834749058654,
+    "reachable_need_met": 0.5660509678986588,
+    "worst_served_rate": 0.14494636969414737,
+    "fulfilment_gap": 0.8460362963967237,
+    "waste": 23.56,
+    "distance_weighted_cost": 1220.45115,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "severity_first": {
+    "fulfilment_rate": 0.35039003409544206,
+    "reachable_need_met": 0.5716433834672663,
+    "worst_served_rate": 0.14721559503400283,
+    "fulfilment_gap": 0.8440377658694458,
+    "waste": 22.83,
+    "distance_weighted_cost": 1473.65925,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "coordinated_fair": {
+    "fulfilment_rate": 0.39635416439529414,
+    "reachable_need_met": 0.6373259324526779,
+    "worst_served_rate": 0.3310122862223301,
+    "fulfilment_gap": 0.6282128158216114,
+    "waste": 9.915,
+    "distance_weighted_cost": 1388.70125,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "lp_efficient": {
+    "fulfilment_rate": 0.3758082157457006,
+    "reachable_need_met": 0.6091963208619514,
+    "worst_served_rate": 0.18066520350140522,
+    "fulfilment_gap": 0.80357302281795,
+    "waste": 15.614999710000001,
+    "distance_weighted_cost": 962.47785,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   },
+   "lp_maximin": {
+    "fulfilment_rate": 0.4064816381518168,
+    "reachable_need_met": 0.6518415247078037,
+    "worst_served_rate": 0.38034818704545953,
+    "fulfilment_gap": 0.5543780568407672,
+    "waste": 7.161068173631882,
+    "distance_weighted_cost": 1236.9955400000001,
+    "unsafe_route_assignments": 0.0,
+    "blocked_by_safety_gate": 2.8
+   }
+  }
+ },
+ "comparisons": {
+  "lp_maximin_minus_coordinated_fair": {
+   "worst_served_rate": [
+    0.2298343457190792,
+    0.21150787666648932,
+    0.2477918346552402
+   ],
+   "distance_weighted_cost": [
+    -165.01439000000002,
+    -191.08806,
+    -141.582685
+   ]
+  },
+  "coordinated_fair_minus_nearest_first": {
+   "worst_served_rate": [
+    0.2607324938165486,
+    0.23571785401868603,
+    0.28559333098251527
+   ],
+   "distance_weighted_cost": [
+    184.83849999999998,
+    143.27515,
+    227.9104
+   ]
+  },
+  "lp_efficient_minus_nearest_first": {
+   "worst_served_rate": [
+    0.03492373881578967,
+    0.02113826488057732,
+    0.05032403297075625
+   ],
+   "distance_weighted_cost": [
+    -234.4077,
+    -267.1125,
+    -203.69665
+   ]
+  }
+ }
+}
